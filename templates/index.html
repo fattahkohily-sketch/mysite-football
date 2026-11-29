@@ -2,48 +2,49 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kohily Score - النتائج المباشرة</title>
+<title>Kohily Score - كوهلي سكور</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
 body{background:#0f1115;color:#fff}
-.header{background:#1a1d24;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2d38;position:sticky;top:0;z-index:10}
-.logo{font-size:19px;font-weight:800;letter-spacing:.5px}.logo span{color:#00d084}.logo b{color:#fff}
-.tabs{display:flex;background:#1a1d24;border-bottom:1px solid #2a2d38;overflow-x:auto}
-.tabs div{padding:13px 20px;font-size:14px;white-space:nowrap;color:#9aa0b2;cursor:pointer;border-bottom:3px solid transparent}
-.tabs .active{color:#fff;border-bottom-color:#00d084;font-weight:700}
-.league{background:#151821;padding:9px 16px;font-size:12px;color:#9aa0b2;border-top:1px solid #2a2d38;margin-top:1px;display:flex;align-items:center;gap:6px}
-.match{background:#1a1d24;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #242731}
-.team{font-size:14px;line-height:23px}.team div{display:flex;align-items:center;gap:8px}
-.score-box{text-align:center;min-width:70px}
-.score{font-weight:800;font-size:15px}
-.time{font-size:11px;margin-top:5px;color:#9aa0b2}.live{color:#ff3b30!important;font-weight:700}
-.dot{width:6px;height:6px;background:#ff3b30;border-radius:50%;display:inline-block;animation:blink 1s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.footer{text-align:center;padding:20px;color:#5a5e6e;font-size:12px}
+.header{background:#1a1d24;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #00d084}
+.logo{font-weight:900;font-size:20px}.logo span{color:#00d084}
+.tabs{display:flex;background:#1a1d24}
+.tabs div{flex:1;text-align:center;padding:12px 5px;font-size:13px;color:#9aa0b2;border-bottom:3px solid transparent}
+.tabs .active{color:#fff;border-color:#00d084;font-weight:bold}
+.league{background:#222332;color:#00d084;padding:8px 14px;font-size:13px;font-weight:bold}
+.match{background:#1a1d24;padding:12px 14px;display:flex;justify-content:space-between;border-bottom:1px solid #252836}
+.team-name{font-size:14px;line-height:22px}
+.score-box{background:#2a2d38;padding:6px 12px;border-radius:8px;min-width:65px;text-align:center;font-weight:800}
+.live{color:#ff3b30;font-size:11px;display:block;margin-top:3px}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">KOHILY <span>SCORE</span></div><div>⭐</div></div>
-<div class="tabs"><div class="active">كل المباريات</div><div>مباشر <span style="color:#ff3b30">●</span> <b id="count">0</b></div><div>انتهت</div><div>غداً</div></div>
+<div class="header"><div class="logo">KOHILY <span>SCORE</span></div><div style="font-size:12px">كوهلي سكور ⚽</div></div>
+<div class="tabs"><div class="active">كرة القدم</div><div>المباشر • <b id="cnt">0</b></div><div>انتهت</div><div>الجدول</div></div>
 <div id="list"></div>
-<div class="footer">Kohily Score © 2026 - النتائج المباشرة</div>
 <script>
+const trans = {
+"Botafogo FR":"بوتافوغو","EC Bahia":"باهيا","ADO Den Haag":"أدو دن هاغ","FC Utrecht":"أوتريخت",
+"Udinese Calcio":"أودينيزي","ACF Fiorentina":"فيورنتينا","Everton FC":"إيفرتون","Liverpool FC":"ليفربول",
+"Swansea City AFC":"سوانزي","Cardiff City FC":"كارديف","Valencia CF":"فالنسيا","CA Osasuna":"أوساسونا",
+"Fortuna Sittard":"فورتونا","Premier League":"الدوري الإنجليزي","La Liga":"الدوري الإسباني",
+"Serie A":"الدوري الإيطالي","Bundesliga":"الدوري الألماني","Eredivisie":"الدوري الهولندي",
+"Campeonato Brasileiro":"الدوري البرازيلي","Championship":"التشامبيونشيب"
+};
+function tr(t){return trans[t]||t}
 async function load(){
- try{
-  const r=await fetch('/api/matches'); const d=await r.json();
-  document.getElementById('count').innerText=d.matches?.length||0;
-  const list=document.getElementById('list'); let last=''; let h='';
-  (d.matches||[]).forEach(m=>{
-    if(m.competition.name!==last){last=m.competition.name; h+=`<div class="league">🏆 ${last}</div>`;}
-    const isLive=m.status==='IN_PLAY'||m.status==='PAUSED';
-    const time=isLive?`<span class="time live"><span class="dot"></span> ${m.minute||''}' مباشر</span>`: `<span class="time">${new Date(m.utcDate).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span>`;
-    const hs=m.score.fullTime.home??m.score.halfTime.home??'-'; const as=m.score.fullTime.away??m.score.halfTime.away??'-';
-    h+=`<div class="match"><div class="team"><div>🛡️ ${m.homeTeam.shortName||m.homeTeam.name}</div><div>🛡️ ${m.awayTeam.shortName||m.awayTeam.name}</div></div><div class="score-box"><div class="score">${hs} - ${as}</div>${time}</div></div>`;
-  });
-  list.innerHTML=h||'<div style="padding:40px;text-align:center;color:#666">لا توجد مباريات حالياً</div>';
- }catch(e){console.log(e)}
+ const r=await fetch('/api/matches'); const d=await r.json();
+ document.getElementById('cnt').innerText=d.matches?.length||0;
+ let h='',last='';
+ (d.matches||[]).forEach(m=>{
+  let comp=tr(m.competition.name);
+  if(comp!==last){last=comp; h+=`<div class="league">🏆 ${comp}</div>`}
+  let live=m.status==='IN_PLAY';
+  h+=`<div class="match"><div class="team-name"><div>${tr(m.homeTeam.name)}</div><div>${tr(m.awayTeam.name)}</div></div><div><div class="score-box">${m.score.fullTime.home??'-'} - ${m.score.fullTime.away??'-'}<span class="live">${live?'● مباشر':''}</span></div></div></div>`;
+ });
+ document.getElementById('list').innerHTML=h;
 }
-load(); setInterval(load,30000);
+load();
 </script>
 </body>
 </html>

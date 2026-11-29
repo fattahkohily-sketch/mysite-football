@@ -26,15 +26,19 @@ def load_users(): return load_json(USERS_FILE,[])
 <script data-cfasync="false" src="https://czernik.org/14/5b080eced308fc0c2ca0fc371da0f38f"></script>
 STYLE='''
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0c10;color:#e5e7eb;font-family:system-ui;direction:rtl;padding-bottom:75px}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0c10;color:#e5e7eb;font-family:system-ui;direction:rtl;padding-bottom:95px}
 .header{background:#151821;border-bottom:1px solid #1f2937;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 .logo{font-weight:900;font-size:17px;color:#fff}.logo span{color:#ef4444}
 .card{background:#1a1d27;border:1px solid #222631;border-radius:14px;padding:14px;margin:10px 12px}
 .cat{font-size:11px;padding:3px 8px;border-radius:10px;font-weight:700}
 .cat-عاجل{background:#ef4444;color:#fff}.cat-محلية{background:#2563eb;color:#fff}.cat-دولية{background:#7c3aed;color:#fff}.cat-رأي{background:#334155;color:#cbd5e1}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#151821;border-top:1px solid #222631;display:flex;justify-content:space-around;padding:8px 0 12px;z-index:200}
-.bottom-nav a{color:#9ca3af;text-decoration:none;font-size:11px;text-align:center;flex:1;padding:6px}.bottom-nav a.active{color:#fff;font-weight:800}
-.ic{width:28px;height:28px;background:#1e222e;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+
+.bottom-nav{position:fixed;bottom:12px;left:12px;right:12px;background:#1f232f;border:1px solid #2a2f41;display:flex;justify-content:space-around;padding:10px 6px 14px;z-index:200;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.05);backdrop-filter:blur(10px)}
+.bottom-nav a{color:#8b90a0;text-decoration:none;font-size:11px;text-align:center;flex:1;padding:8px 2px;border-radius:14px;transition:0.2s}
+.bottom-nav a.active{color:#fff;background:#262b3d;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+.bottom-nav a.active .ic{background:#ef4444;color:#fff;transform:scale(1.1)}
+.ic{width:32px;height:32px;background:#151821;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px;border:1px solid #2a2f41;transition:0.2s}
+
 .login-box{max-width:360px;margin:50px auto;background:#1a1d27;border:1px solid #222631;border-radius:16px;padding:22px}
 .input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#0f1115;color:#fff;font-size:14px}
 .btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px}

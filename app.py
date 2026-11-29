@@ -33,10 +33,10 @@ body{background:#0e1116;color:#e5e7eb;font-family:system-ui;direction:rtl;paddin
 .cat-عاجل{background:#ef4444;color:#fff}.cat-محلية{background:#2563eb;color:#fff}.cat-دولية{background:#7c3aed;color:#fff}.cat-رأي{background:#334155;color:#cbd5e1}
 
 /* الشريط السفلي الجديد - كبير وبارز وطبيعي */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:2px solid #e5e7eb;display:flex;justify-content:space-around;padding:8px 0 18px;z-index:999;box-shadow:0 -4px 20px rgba(0,0,0,0.15)}
-.bottom-nav a{color:#6b7280;text-decoration:none;font-size:12px;text-align:center;flex:1;padding:6px 0;font-weight:600}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;padding:10px 0 22px;z-index:999;box-shadow:0 -8px 30px rgba(0,0,0,0.18)}
+.bottom-nav a{color:#6b7280;text-decoration:none;font-size:13px;text-align:center;flex:1;padding:8px 0;font-weight:700}
 .bottom-nav a.active{color:#ef4444;font-weight:900}
-.ic{width:36px;height:36px;background:#f3f4f6;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:20px;border:1px solid #e5e7eb}
+.ic{width:48px;height:48px;background:#f3f4f6;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:26px;border:1px solid #e5e7eb}
 .bottom-nav a.active .ic{background:#ef4444;color:#fff;border-color:#ef4444;transform:scale(1.05)}
 .ad-box{text-align:center;margin:14px 12px;background:#151821;border:1px dashed #ef4444;padding:10px;border-radius:12px}
 .login-box{max-width:360px;margin:50px auto;background:#1a1d27;border:1px solid #222631;border-radius:16px;padding:22px}

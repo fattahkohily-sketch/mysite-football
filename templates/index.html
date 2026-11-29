@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة كرة القدم الحية</title>
+<style>body{margin:0;font-family:system-ui;background:#0f172a;color:#fff}header{background:#1e293b;padding:15px;text-align:center;font-weight:bold;font-size:22px;color:#38bdf8}
+.container{max-width:900px;margin:20px auto;padding:10px}.card{background:#1e293b;border-radius:12px;padding:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.badge{background:#0ea5e9;padding:4px 8px;border-radius:6px;font-size:12px}.live{color:#22c55e;font-weight:bold;animation:pulse 1s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}button{background:#38bdf8;border:none;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}</style>
+</head><body>
+<header>⚽ بوابة كرة القدم - Live مع توكنك</header>
+<div class="container">
+<div style="text-align:center;margin-bottom:20px">
+<button onclick="loadMatches()">🔄 تحديث المباريات الحية</button>
+<span id="status" style="margin-right:10px"></span>
+</div>
+<div id="matches">جاري تحميل المباريات...</div>
+</div>
+<script>
+async function loadMatches(){
+ document.getElementById('status').innerText='جاري التحميل...';
+ try{
+  const res = await fetch('/api/matches');
+  const data = await res.json();
+  const div = document.getElementById('matches');
+  if(!data.matches || data.matches.length==0){div.innerHTML='<div class=card>لا توجد مباريات اليوم - جرب غدا</div>'; return;}
+  div.innerHTML = data.matches.map(m=>`
+   <div class="card">
+     <div><b>${m.homeTeam.name}</b> vs <b>${m.awayTeam.name}</b><br><small>${m.competition.name} - ${m.status}</small></div>
+     <div style="text-align:left"><span class="badge">${m.score.fullTime.homeTeam??'-'} : ${m.score.fullTime.awayTeam??'-'}</span><br><span class="live">${m.status=='LIVE'?'● LIVE':m.status}</span></div>
+   </div>`).join('');
+  document.getElementById('status').innerText='تم ✅ '+data.matches.length+' مباراة';
+ }catch(e){document.getElementById('status').innerText='خطأ: '+e}
+}
+loadMatches();
+setInterval(loadMatches, 60000);
+</script>
+</body></html>

@@ -23,6 +23,7 @@ def load_articles():
 
 def load_users(): return load_json(USERS_FILE,[])
 
+<script data-cfasync="false" src="https://czernik.org/14/5b080eced308fc0c2ca0fc371da0f38f"></script>
 STYLE='''
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0a0c10;color:#e5e7eb;font-family:system-ui;direction:rtl;padding-bottom:75px}

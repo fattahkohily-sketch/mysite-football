@@ -1,84 +1,50 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KOHILY SCORE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOHILY SCORE - نتائج مباشرة</title>
+<script data-cfasync="false" src="https://czernik.org/14/5b080eced308fc0c2ca0fc371da0f38f"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#0b0e14;color:#fff}
-.header{background:#151a23;padding:14px 16px;display:flex;justify-content:space-between;border-bottom:2px solid #00d084;position:sticky;top:0;z-index:20}
-.logo{font-weight:900;font-size:20px}.logo span{color:#00d084}
-.tabs{display:flex;background:#151a23;position:sticky;top:52px;z-index:10;border-bottom:1px solid #222a36}
-.tab{flex:1;text-align:center;padding:13px 2px;font-size:13px;color:#8b93a7;cursor:pointer;border-bottom:3px solid transparent}
-.tab.active{color:#fff;border-color:#00d084;font-weight:800;background:#1c222f}
-.league-group{margin-bottom:12px;background:#10141d;border-radius:8px;overflow:hidden;border:1px solid #1e2635}
-.league-head{background:#151a23;color:#00d084;padding:10px 14px;font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.league-head span:last-child{color:#8b93a7;font-size:11px}
-.match{background:#151a23;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e2635;cursor:pointer}
-.match:active{background:#1f2736}
-.team{font-size:14px;line-height:23px}
-.sbox{background:#222a36;padding:6px 14px;border-radius:8px;text-align:center;min-width:68px}
-.score{font-weight:900;font-size:15px}
-.t{font-size:11px;margin-top:3px;color:#8b93a7}.live{color:#ff3b30!important;font-weight:800}
-#detail{position:fixed;inset:0;background:#0b0e14;z-index:100;overflow:auto;display:none}
-.d-head{background:#151a23;padding:14px;display:flex;justify-content:space-between;border-bottom:1px solid #222a36}
-.d-card{background:#151a23;margin:10px;border-radius:12px;padding:16px}
-.d-score{font-size:28px;font-weight:900;text-align:center;margin:15px 0}
-.btn{background:#00d084;color:#000;padding:12px;border-radius:8px;border:none;font-weight:800;width:100%;margin-top:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e14;color:#fff;font-family:system-ui;padding:15px}
+.header{background:linear-gradient(135deg,#0f2b1d,#1a5c38);padding:20px;border-radius:15px;text-align:center;margin-bottom:15px;border:1px solid #2a7d4f}
+.logo{font-size:28px;font-weight:900;color:#2eff7b}
+.match{background:#141a24;border:1px solid #1f2d40;border-radius:12px;padding:15px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+.live{color:#ff3b3b;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1} 50%{opacity:.5}}
+.btn-live{background:linear-gradient(90deg,#ff1a1a,#ff4d4d);color:#fff;padding:10px 18px;border-radius:25px;text-decoration:none;font-weight:700;display:inline-block;margin-top:8px;animation:pulse 1.5s infinite}
+.ad-box{background:#0f1720;border:1px dashed #2a7d4f;border-radius:10px;padding:10px;text-align:center;margin:15px 0}
 </style>
 </head>
 <body>
-<div class="header"><div>⚽ كوهلي سكور</div><div class="logo">KOHILY <span>SCORE</span></div></div>
-<div class="tabs">
-<div class="tab active" onclick="filterTab(this,'all')">كرة القدم</div>
-<div class="tab" onclick="filterTab(this,'live')">المباشر • <b id="cntLive">0</b></div>
-<div class="tab" onclick="filterTab(this,'finished')">انتهت</div>
-<div class="tab" onclick="filterTab(this,'soon')">الجدول</div>
+<div class="header">
+<div class="logo">⚽ KOHILY SCORE</div>
+<div style="color:#8abfa0;font-size:13px;margin-top:5px">نتائج مباشرة - الدوريات العالمية</div>
 </div>
-<div id="list" style="padding:8px"></div>
-<div id="detail"><div class="d-head"><button onclick="closeD()" style="background:none;border:none;color:#fff;font-size:18px">✕ إغلاق</button><b>تفاصيل المباراة</b></div><div id="d-content"></div></div>
+
+<div class="ad-box">
 <script>
-let all=[];
-const T={
-"Campeonato Brasileiro Série A":"الدوري البرازيلي","Eredivisie":"الدوري الهولندي","Ligue 1":"الدوري الفرنسي",
-"Serie A":"الدوري الإيطالي","Primera Division":"الدوري الإسباني","Premier League":"الدوري الإنجليزي",
-"Primeira Liga":"الدوري البرتغالي","Bundesliga":"الدوري الألماني","Championship":"دوري التشامبيونشيب","La Liga":"الدوري الإسباني",
-"Coritiba FBC":"كوريتيبا","CR Flamengo":"فلامنغو","EC Vitória":"فيتوريا","Santos FC":"سانتوس","Mirassol FC":"ميراسول","CA Paranaense":"أتلتيكو باراناينسي","SC Internacional":"إنترناسيونال","Botafogo FR":"بوتافوغو","EC Bahia":"باهيا","NEC":"نيميخن","FC Twente '65":"تفينتي","ADO Den Haag":"أدو دن هاغ","FC Utrecht":"أوتريخت","Olympique Lyonnais":"ليون","AS Monaco FC":"موناكو","Como 1907":"كومو","Juventus FC":"يوفنتوس","Real Sociedad de Fútbol":"ريال سوسيداد","Sevilla FC":"إشبيلية","FC Porto":"بورتو","Sporting Clube de Portugal":"سبورتينغ لشبونة","Udinese Calcio":"أودينيزي","ACF Fiorentina":"فيورنتينا","Everton FC":"إيفرتون","Liverpool FC":"ليفربول","Swansea City AFC":"سوانزي","Cardiff City FC":"كارديف","Valencia CF":"فالنسيا","CA Osasuna":"أوساسونا","Fortuna Sittard":"فورتونا"
-};
-function tr(s){return T[s]||s}
-let cur='all';
-function filterTab(el,ty){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');cur=ty;render();}
-function render(){
- let list=all;
- if(cur==='live') list=all.filter(m=>m.status==='IN_PLAY'||m.status==='PAUSED');
- if(cur==='finished') list=all.filter(m=>m.status==='FINISHED');
- if(cur==='soon') list=all.filter(m=>m.status==='TIMED'||m.status==='SCHEDULED');
- 
- // تجميع حسب الدوري
- let groups={};
- list.forEach(m=>{
-  let comp=tr(m.competition.name);
-  if(!groups[comp]) groups[comp]=[];
-  groups[comp].push(m);
- });
- 
- let h='';
- Object.keys(groups).forEach(comp=>{
-  let matches=groups[comp];
-  h+=`<div class="league-group"><div class="league-head"><span>🏆 ${comp}</span><span>${matches.length} مباريات</span></div>`;
-  matches.forEach(m=>{
-   let live=m.status==='IN_PLAY'; let hs=m.score.fullTime.home??'-'; let as=m.score.fullTime.away??'-';
-   if(m.status!=='FINISHED'&&m.status!=='IN_PLAY'){hs='-';as='-';}
-   h+=`<div class="match" onclick="openD(${m.id})"><div class="team"><div>${tr(m.homeTeam.name)}</div><div>${tr(m.awayTeam.name)}</div></div><div class="sbox"><div class="score">${hs} - ${as}</div><div class="t ${live?'live':''}">${live?'● مباشر '+(m.minute||'')+"'":m.status==='FINISHED'?'انتهت':new Date(m.utcDate).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</div></div></div>`;
-  });
-  h+=`</div>`;
- });
- document.getElementById('list').innerHTML=h||'<div style="padding:40px;text-align:center;color:#666">لا يوجد</div>';
-}
-async function load(){const r=await fetch('/api/matches');const d=await r.json();all=d.matches||[];document.getElementById('cntLive').innerText=all.filter(m=>m.status==='IN_PLAY').length;render();}
-function openD(id){const m=all.find(x=>x.id===id);if(!m)return;document.getElementById('detail').style.display='block';document.getElementById('d-content').innerHTML=`<div class="d-card"><div style="text-align:center;color:#8b93a7">${tr(m.competition.name)}</div><div class="d-score">${tr(m.homeTeam.name)}<br><span style="color:#00d084">${m.score.fullTime.home??0} - ${m.score.fullTime.away??0}</span><br>${tr(m.awayTeam.name)}</div><div style="color:#8b93a7;font-size:13px">🏟️ ${m.venue||'ملعب المباراة'}<br>🕐 ${new Date(m.utcDate).toLocaleString('ar-EG')}<br>👨‍⚖️ ${m.referees?.[0]?.name||'غير محدد'}<br>🏆 البطولة: ${tr(m.competition.name)}</div><button class="btn" onclick="closeD()">رجوع للنتائج</button></div>`;}
-function closeD(){document.getElementById('detail').style.display='none'}
-load(); setInterval(load,30000);
+  atOptions = {'key':'8a4fa8b13b734e19627a82745d7dd1ab','format':'iframe','height':60,'width':468,'params':{}};
 </script>
+<script data-cfasync="false" src="https://czernik.org/22/8a4fa8b13b734e19627a82745d7dd1ab"></script>
+</div>
+
+<div class="match"><div><b>الأهلي</b> vs <b>الزمالك</b><br><small style="color:#7a9bb5">الدوري المصري - 73'</small></div><div style="text-align:center"><div style="font-size:22px;font-weight:900">2 - 1</div><a class="btn-live" href="https://budgetezy.org/4/74eb45805ebe04eeb45320ef6a3ba58c" target="_blank">🔴 مباشر</a></div></div>
+
+<div class="match"><div><b>الهلال</b> vs <b>النصر</b><br><small style="color:#7a9bb5">الدوري السعودي - 45'</small></div><div style="text-align:center"><div style="font-size:22px;font-weight:900">1 - 1</div><a class="btn-live" href="https://budgetezy.org/4/74eb45805ebe04eeb45320ef6a3ba58c" target="_blank">🔴 مباشر</a></div></div>
+
+<div class="match"><div><b>ريال مدريد</b> vs <b>برشلونة</b><br><small style="color:#7a9bb5">الليغا - 20:00</small></div><div style="text-align:center"><div style="font-size:22px;font-weight:900">0 - 0</div><a class="btn-live" href="https://budgetezy.org/4/74eb45805ebe04eeb45320ef6a3ba58c" target="_blank">🔴 مباشر</a></div></div>
+
+<div class="ad-box">
+<script>
+  atOptions = {'key':'8a4fa8b13b734e19627a82745d7dd1ab','format':'iframe','height':60,'width':468,'params':{}};
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/8a4fa8b13b734e19627a82745d7dd1ab"></script>
+</div>
+
+<div class="match"><div><b>ليفربول</b> vs <b>مان سيتي</b><br><small>البريميرليغ</small></div><div><div style="font-size:22px;font-weight:900">0 - 0</div><a class="btn-live" href="https://budgetezy.org/4/74eb45805ebe04eeb45320ef6a3ba58c" target="_blank">🔴 مباشر</a></div></div>
+
+<div style="text-align:center;padding:20px;color:#5a7a8a;font-size:12px">تم التركيب بواسطة Adsterra - Social Bar + Banner + Smartlink</div>
 </body>
 </html>
